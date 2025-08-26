@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Tâches actives</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{% load static %}
+<link rel="stylesheet" href="{% static 'core/styles.css' %}">
+</head>
+<body>
+<div class="container">
+<div class="header card">
+<h1 class="h1">{{ subtitle }}</h1>
+<p class="muted">Aujourd’hui : {{ today }}</p>
+<div class="nav"><a href="/liste/">Retour à la liste complète</a></div>
+<p><strong>Nombre d’éléments :</strong> {{ total }}</p>
+</div>
+
+
+<div style="height: 16px"></div>
+
+
+{% if tasks %}
+<ul class="list">
+{% for task in tasks %}
+<li class="item">
+<div>
+<span class="status todo">… À faire</span>
+&nbsp;
+<a href="/detail/{{ task.id }}/">{{ task.title }}</a>
+<small>(id: {{ task.id }})</small>
+</div>
+<div class="actions">
+<form method="post" action="{% url 'task_toggle' task.id %}">
+{% csrf_token %}
+<input type="hidden" name="next" value="{{ request.get_full_path }}">
+<button type="submit" class="btn btn-ghost">Marquer terminé</button>
+</form>
+</div>
+</li>
+{% endfor %}
+</ul>
+{% else %}
+<div class="card"><p>Aucune tâche active.</p></div>
+{% endif %}
+</div>
+</body>
+</html>

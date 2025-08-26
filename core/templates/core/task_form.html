@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <title>Ajouter une tâche</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+</head>
+<body>
+  <h1>Ajouter une tâche</h1>
+  <p>Aujourd’hui : {{ today }}</p>
+
+  <form method="post" action="{% url 'task_add' %}">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Ajouter</button>
+  </form>
+
+  <nav>
+    <a href="{% url 'list' %}">← Retour à la liste</a>
+  </nav>
+</body>
+</html>

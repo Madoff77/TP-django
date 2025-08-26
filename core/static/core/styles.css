@@ -1,0 +1,72 @@
+/* ---- core/static/core/styles.css ---- */
+/* Palette sombre élégante, 0 dépendances externes */
+:root{
+  --bg:#0f172a; --panel:#111827; --muted:#94a3b8; --text:#e5e7eb;
+  --primary:#22d3ee; --ok:#34d399; --warn:#fbbf24; --card:rgba(2,6,23,.55);
+  --border:rgba(148,163,184,.22);
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Ubuntu, "Helvetica Neue", Arial, sans-serif;
+  color:var(--text);
+  background:
+    radial-gradient(1000px 700px at 10% -10%, #1e293b 0%, transparent 60%),
+    radial-gradient(800px 600px at 110% 10%, #0ea5e9 0%, transparent 50%),
+    var(--bg);
+}
+
+/* Conteneur générique (si tu l’utilises) */
+.container{max-width:880px;margin:40px auto;padding:0 16px}
+
+/* Cartes/encarts */
+.card{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:14px 16px;
+  box-shadow:0 12px 24px rgba(2,6,23,.35);
+}
+
+/* Titres & sous-texte */
+h1{margin:0 0 8px;font-size:28px;letter-spacing:.2px}
+.muted{color:var(--muted)}
+
+/* Nav & liens */
+nav{margin:14px 0;display:flex;gap:12px;flex-wrap:wrap}
+nav a{color:var(--primary);text-decoration:none}
+nav a:hover{text-decoration:underline}
+
+/* Liste des tâches (stylise déjà tes <ul>/<li>) */
+ul{list-style:none;margin:0;padding:0}
+li{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:12px 14px;border-radius:12px;
+  background:rgba(148,163,184,.06);
+  border:1px solid var(--border);
+  margin:8px 0;
+}
+li a{color:var(--text);text-decoration:none;font-weight:600}
+li small{color:var(--muted)}
+.actions{display:inline-flex;gap:8px}
+
+/* Badges statut */
+.status{font-size:13px;padding:4px 8px;border-radius:999px;border:1px solid var(--border)}
+.status.done{color:var(--ok);border-color:rgba(52,211,153,.35)}
+.status.todo{color:var(--warn);border-color:rgba(251,191,36,.35)}
+
+/* Boutons & inputs (affecte tes <button> et <input>) */
+button{
+  padding:10px 14px;border-radius:10px;border:1px solid var(--border);
+  background:linear-gradient(120deg, rgba(34,211,238,.2), rgba(167,139,250,.18));
+  color:var(--text);font-weight:600;cursor:pointer
+}
+button:hover{filter:brightness(1.08)}
+input[type="text"]{
+  padding:10px 12px;border-radius:10px;border:1px solid var(--border);
+  background:#0b1324;color:var(--text);min-width:220px
+}
+
+/* En-tête compteur */
+header strong{font-weight:700}

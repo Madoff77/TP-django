@@ -1,0 +1,12 @@
+[
+{"model": "core.task", "pk": 1, "fields": {"title": "lancer projet", "completed": false, "created_at": "2025-08-20T10:15:00Z"}},
+{"model": "core.task", "pk": 2, "fields": {"title": "Envoyer le mail au prof", "completed": true, "created_at": "2025-08-21T08:00:00Z"}},
+{"model": "core.task", "pk": 3, "fields": {"title": "Préparer slides", "completed": false, "created_at": "2025-08-22T14:30:00Z"}},
+{"model": "core.task", "pk": 4, "fields": {"title": "Aller à la salle", "completed": true, "created_at": "2025-08-23T18:45:00Z"}},
+{"model": "core.task", "pk": 5, "fields": {"title": "Réviser Django ORM", "completed": false, "created_at": "2025-08-24T09:20:00Z"}},
+{"model": "core.task", "pk": 6, "fields": {"title": "Mettre à jour le code", "completed": true, "created_at": "2025-08-24T12:00:00Z"}},
+{"model": "core.task", "pk": 7, "fields": {"title": "Coder la vue filtrée", "completed": false, "created_at": "2025-08-24T15:10:00Z"}},
+{"model": "core.task", "pk": 8, "fields": {"title": "Tester les templates", "completed": false, "created_at": "2025-08-24T20:00:00Z"}},
+{"model": "core.task", "pk": 9, "fields": {"title": "Créer superuser", "completed": true, "created_at": "2025-08-25T08:10:00Z"}},
+{"model": "core.task", "pk": 10, "fields": {"title": "Écrire README", "completed": false, "created_at": "2025-08-25T11:00:00Z"}}
+]

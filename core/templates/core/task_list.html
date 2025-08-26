@@ -1,0 +1,61 @@
+<!doctype html>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{% load static %}
+<link rel="stylesheet" href="{% static 'core/styles.css' %}">
+</head>
+<body>
+<div class="container">
+<div class="header card">
+<h1 class="h1">Liste des tâches</h1>
+<p class="muted">Aujourd’hui : {{ today }}</p>
+<div class="kpis">
+<span class="badge total"><span class="dot"></span>Total : {{ total }}</span>
+<span class="badge done"><span class="dot"></span>Terminées : {{ done }}</span>
+<span class="badge todo"><span class="dot"></span>À faire : {{ todo }}</span>
+</div>
+<div class="nav">
+<a href="/">Accueil</a>
+<a href="/liste/filtre/">Voir uniquement les actives</a>
+</div>
+<form method="post" action="{% url 'task_add' %}" class="add-form">
+{% csrf_token %}
+<input type="hidden" name="next" value="{{ request.get_full_path }}">
+<input type="text" name="title" placeholder="Nouvelle tâche…" required>
+<button type="submit" class="btn">Ajouter</button>
+</form>
+</div>
+
+
+<div style="height: 16px"></div>
+
+
+{% if tasks %}
+<ul class="list">
+{% for task in tasks %}
+<li class="item">
+<div>
+<span class="status {% if task.completed %}done{% else %}todo{% endif %}">
+{% if task.completed %}✔ Terminé{% else %}… À faire{% endif %}
+</span>
+&nbsp;
+<a href="/detail/{{ task.id }}/">{{ task.title }}</a>
+<small>(id: {{ task.id }})</small>
+</div>
+<div class="actions">
+<form method="post" action="{% url 'task_toggle' task.id %}">
+{% csrf_token %}
+<input type="hidden" name="next" value="{{ request.get_full_path }}">
+<button type="submit" class="btn btn-ghost">
+{% if task.completed %}Revenir à faire{% else %}Marquer terminé{% endif %}
+</button>
+</form>
+</div>
+</li>
+{% endfor %}
+</ul>
+{% else %}
+<div class="card"><p>Aucune tâche.</p></div>
+{% endif %}
+</div>
+</body>
+</html>

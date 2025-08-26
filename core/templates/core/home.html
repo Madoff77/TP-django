@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Accueil — To‑Do</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{% load static %}
+<link rel="stylesheet" href="{% static 'core/styles.css' %}">
+</head>
+<body>
+<div class="container">
+<div class="header card">
+<h1 class="h1">Bienvenue sur le mini site To‑Do</h1>
+<p class="muted">Aujourd’hui : {{ today }}</p>
+<div class="nav">
+<a href="/liste/">Liste</a>
+<a href="/liste/filtre/">Tâches actives</a>
+<a href="/about/">À propos</a>
+</div>
+</div>
+</div>
+</body>
+</html>
